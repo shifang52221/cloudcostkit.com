@@ -27,7 +27,7 @@ test("object storage calculator opens with a clearer capacity-versus-request dec
 test("log cost calculator opens with a clearer three-part logging bill decision", () => {
   assert.match(
     logCostCalc,
-    /The first modeling decision is whether the logging bill is mainly ingestion, retention, or search-driven/i,
+    /Enter one billed daily log volume to calculate ingestion and steady-state retention together/i,
   );
 });
 

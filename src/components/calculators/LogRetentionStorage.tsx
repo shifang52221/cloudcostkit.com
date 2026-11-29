@@ -50,7 +50,7 @@ export function LogRetentionStorageCostCalculator() {
       storagePricePerGbMonthUsd: clamp(storagePricePerGbMonthUsd, 0, 1e6),
     });
   }, [peakMultiplierPct, result.gbPerDay, retentionDays, showPeakScenario, storagePricePerGbMonthUsd]);
-  const retainedTbEstimate = (result.gbPerDay * retentionDays) / 1024;
+  const retainedTbEstimate = result.storedGbSteadyState / 1000;
 
   return (
     <div className="calc-grid">

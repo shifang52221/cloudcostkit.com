@@ -23,7 +23,19 @@ const { estimateK8sResources } = await import(moduleUrl("../src/lib/calc/k8s.ts"
 const { estimateApiGatewayCost } = await import(moduleUrl("../src/lib/calc/apiGateway.ts"));
 const { estimateSesCost } = await import(moduleUrl("../src/lib/calc/ses.ts"));
 const { estimateSnsCost } = await import(moduleUrl("../src/lib/calc/sns.ts"));
+const { estimateLogCost } = await import(moduleUrl("../src/lib/calc/logs.ts"));
+const { estimateLogScanCost } = await import(moduleUrl("../src/lib/calc/logScan.ts"));
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-8, `${actual} != ${expected}`);
+
+test("linked log workload shares volume and explicitly adds independent scan charges", () => {
+  const base = { gbPerDayIngest: 50, retentionDays: 30, ingestPricePerGbUsd: .5, storagePricePerGbMonthUsd: .03, daysPerMonth: 30 };
+  const log = estimateLogCost(base);
+  near(log.ingestCostUsd, 750);
+  near(log.storageCostUsd, 45);
+  near(log.totalMonthlyUsd, 795);
+  near(log.totalMonthlyUsd + estimateLogScanCost({ gbScannedPerDay: 100, pricePerGbUsd: .005, daysPerMonth: 30 }).monthlyCostUsd, 810);
+  near(estimateLogCost({ ...base, gbPerDayIngest: 100 }).totalMonthlyUsd, 1590);
+});
 
 test("AWS effective-rate worksheets use explicit decimal payload units", () => {
   const api = estimateApiGatewayCost({ requestsPerMonth: 1e6, avgResponseKb: 1, pricePerMillionRequestsUsd: 3.5, egressPricePerGbUsd: 0.09 });

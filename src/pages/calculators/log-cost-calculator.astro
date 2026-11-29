@@ -1,8 +1,6 @@
 ---
 import CalculatorLayout from "../../layouts/CalculatorLayout.astro";
-import { LogIngestionCostCalculator } from "../../components/calculators/LogIngestionCost";
-import { LogRetentionStorageCostCalculator } from "../../components/calculators/LogRetentionStorage";
-import { LogSearchScanCostCalculator } from "../../components/calculators/LogSearchScanCost";
+import { LinkedLogBudget } from "../../components/calculators/LinkedLogBudget";
 
 const title = "Log Cost Calculator (Ingestion, Retention, and Scan Pricing)";
 const description =
@@ -12,7 +10,8 @@ const description =
   title={title}
   description={description}
   canonicalPath="/calculators/log-cost-calculator"
-  intro="Log platforms usually charge for (1) ingestion, (2) retention storage (GB-month), and sometimes (3) scan/search. The first modeling decision is whether the logging bill is mainly ingestion, retention, or search-driven. This log cost calculator groups those line items so you can estimate a realistic monthly total and compare baseline vs peak months."
+  nextStepsPlacement="after-tool"
+  intro="Enter one billed daily log volume to calculate ingestion and steady-state retention together, then optionally add independent scan/search charges. Change a workload assumption to see the combined modeled monthly cost update. This model does not simulate first-month storage ramp-up or short incident spikes."
   examples={[
     "Estimate ingestion from GB/day, then add retention storage from retention days; optionally add scan charges if you run frequent queries.",
     "Retention increases costs linearly with days; scan costs increase with query volume and GB scanned.",
@@ -21,7 +20,7 @@ const description =
     "Log ingestion estimate from GB/day and $/GB pricing.",
     "Retention storage estimate from GB/day, retention days, and $/GB-month pricing.",
     "Optional scan/search estimate from GB scanned per day and $/GB pricing.",
-    "Optional event-rate estimators for ingestion and retention volume.",
+    "One shared daily-volume input for ingestion and steady-state retention, with optional independent scan volume.",
   ]}
   excludes={[
     "Indexing add-ons, alerting, and premium features unless you model them separately.",
@@ -31,8 +30,8 @@ const description =
     "Step 1: estimate ingestion charges (GB/day x $/GB x days/month).",
     "Step 2: estimate retained storage steady-state (GB/day x retention days) and apply $/GB-month.",
     "Step 3 (optional): estimate scan/search charges from GB scanned and $/GB pricing.",
-    "Compare baseline vs peak months if traffic or incidents spike logs.",
-    "Sum line items to get a total monthly estimate."
+    "Change inputs or save separate toolbar scenarios to compare workload assumptions; each result assumes steady state, not an incident-duration simulation.",
+    "The linked tool automatically sums included line items. Unchecked scan/search remains excluded, not assumed free."
   ]}
   faqs={[
     {
@@ -41,7 +40,7 @@ const description =
     },
     {
       q: "Do I always pay scan/search charges?",
-      a: "No. Some platforms include queries; others charge by GB scanned. If your vendor charges for scans, use the scan calculator to model it.",
+      a: "No. Some platforms include queries; others charge by GB scanned. Enable the scan/search input here when separately billed. If you leave it unchecked, the displayed estimate excludes it rather than treating it as free.",
     },
     {
       q: "How can I reduce log costs quickly?",
@@ -52,7 +51,7 @@ const description =
       a: "Use events/sec x bytes/event to estimate GB/day, then apply ingestion pricing and retention policy to model monthly cost.",
     },
   ]}
-  lastUpdated="2026-03-11"
+  lastUpdated="2026-11-29"
   related={[
     { href: "/calculators/log-ingestion-cost-calculator", label: "Log ingestion cost" },
     { href: "/calculators/log-storage-cost-calculator", label: "Log storage cost" },
@@ -62,30 +61,9 @@ const description =
     { href: "/guides/log-retention-storage-cost", label: "Guide: log retention storage cost" },
   ]}
 >
-  <div class="prose">
-    <h2 style="margin-top:0">1) Ingestion</h2>
-    <p class="muted" style="margin-top:8px">
-      Start with GB/day ingested for the logs you send to your vendor. If you have multiple log types, model them
-      separately and add them up.
-    </p>
-  </div>
-  <LogIngestionCostCalculator client:load />
-
-  <div class="prose" style="margin-top:18px">
-    <h2>2) Retention storage</h2>
-    <p class="muted" style="margin-top:8px">
-      Retention is usually what makes log storage costs grow. Long retention multiplies steady-state stored GB.
-    </p>
-  </div>
-  <LogRetentionStorageCostCalculator client:load />
-
-  <div class="prose" style="margin-top:18px">
-    <h2>3) Optional: scan/search</h2>
-    <p class="muted" style="margin-top:8px">
-      If your provider charges by GB scanned, estimate scan volume for typical daily query workloads.
-    </p>
-  </div>
-  <LogSearchScanCostCalculator client:load />
+  <LinkedLogBudget client:load />
+  <p class="hint">This linked worksheet uses new scenario keys. Older links saved from the three separate calculators are not automatically converted because their inputs may disagree; re-enter and save your workload once in this model.</p>
+  <p class="muted">For event-rate conversion, use the <a href="/calculators/log-ingestion-cost-calculator/">ingestion tool</a>. For different hot/archive storage bases, use <a href="/calculators/log-storage-cost-calculator/">tiered log storage</a>. The linked model here assumes the same billed volume basis for ingestion and retention.</p>
   <div class="prose" style="margin-top:18px">
     <h2 style="margin-top:0">Log cost is a chain, not one number</h2>
     <p class="muted" style="margin-top:8px">
@@ -116,6 +94,8 @@ const description =
     </ul>
 
     <h2>Baseline vs incident-driven logging scenarios</h2>
+    <p class="muted">The table below is a planning checklist, not an incident simulation produced by this tool. Short spikes do not instantly create a full steady-state retention window.</p>
+    <div role="region" aria-label="Logging scenario assumptions" tabindex="0" style="overflow-x:auto">
     <table>
       <thead>
         <tr>
@@ -140,6 +120,7 @@ const description =
         </tr>
       </tbody>
     </table>
+    </div>
 
     <h2>How to review the first real logging bill</h2>
     <ul>
