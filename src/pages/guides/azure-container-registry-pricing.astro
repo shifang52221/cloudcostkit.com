@@ -1,5 +1,7 @@
 ---
 import GuideLayout from "../../layouts/GuideLayout.astro";
+import { AcrBaseComparison } from "../../components/calculators/AcrBaseComparison";
+import snapshot from "../../lib/acr-base-prices.json";
 
 const title = "Azure Container Registry Pricing: Tier Limits, Storage, and Geo-Replication";
 const description =
@@ -32,7 +34,7 @@ const faqs = [
   title={title}
   description={description}
   canonicalPath="/guides/azure-container-registry-pricing"
-  lastUpdated="2026-06-19"
+  lastUpdated="2026-11-29"
   faqs={faqs}
   openingAssist={false}
 >
@@ -47,6 +49,25 @@ const faqs = [
   </p>
 
   <h2>Quick tier snapshot: what most teams need first</h2>
+  <section class="card section prose" aria-labelledby="acr-price-snapshot" style="margin:18px 0">
+    <h3 id="acr-price-snapshot" style="margin-top:0">Dated base-price snapshot: East US / USD</h3>
+    <p>
+      Retrieved {snapshot.retrievedAt.slice(0, 10)} from the Azure Retail Prices API. These are one-registry base
+      unit rates for the selected region, not a contract quote or complete monthly bill. Multiply by the actual billing
+      days; then check feature eligibility, excess storage, replicas and network paths separately.
+    </p>
+    <div role="region" aria-label="ACR dated base price snapshot" tabindex="0" style="overflow-x:auto">
+      <table class="table">
+        <thead><tr><th>Tier</th><th>Base rate</th><th>30-day base fee</th><th>Included storage</th></tr></thead>
+        <tbody>
+          {snapshot.tiers.map((tier) => (
+            <tr><td>{tier.name}</td><td>${tier.dailyUsd.toFixed(4)}/day</td><td>${(tier.dailyUsd * 30).toFixed(2)}</td><td>{tier.includedGiB} GiB</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Source: <a href={snapshot.sourceUrl} rel="nofollow noopener" target="_blank">Azure Retail Prices API snapshot</a>. Features and included-capacity reference: <a href={snapshot.featuresSource} rel="nofollow noopener" target="_blank">Microsoft Learn SKU limits</a>. Snapshot scope: base registry unit only.</p>
+  </section>
   <p>
     If you searched for ACR pricing because you need a quick budget answer, start here. Price per day is the daily SKU
     charge, but the budget decision still depends on included storage, geo-replication, and throughput. Basic includes
@@ -60,10 +81,9 @@ const faqs = [
     <li><strong>Beyond the included storage</strong>: additional retained storage can continue to grow the bill separately from the tier fee.</li>
     <li><strong>Outside the registry fee</strong>: cross-region pulls and internet delivery should still be checked as network charges.</li>
   </ul>
-  <p class="muted">
-    This page was updated on 2026-06-19 against the current Azure pricing page and the latest Microsoft Learn ACR SKU
-    limits guidance.
-  </p>
+  <p class="muted">This page combines a dated East US/USD base-price snapshot with the broader ACR billing boundaries below. A price snapshot is not continuous provider-rate monitoring.</p>
+
+  <AcrBaseComparison client:load />
 
   <h2>What the ACR tier changes, and what it does not</h2>
   <p>
@@ -84,10 +104,10 @@ const faqs = [
 
   <h2>How to think about the ACR Basic monthly price</h2>
   <p>
-    Many pricing searches are really asking a narrower question: what does ACR Basic cost per month? The safest answer
-    is not a single hard-coded dollar amount, because Azure pricing varies by region, currency, and agreement. The
-    reliable budgeting pattern is to treat Basic as the daily SKU charge converted into a monthly estimate, then add
-    any storage above the included allowance and any separate networking charges that your topology creates.
+    In the East US/USD snapshot above, Basic is $0.1666/day: $4.998 before rounding for 30 days, displayed as $5.00.
+    This is the registry base fee, not an all-in bill. Use your actual billing days and regional or contract rate;
+    add applicable excess storage, build, and networking charges separately. The comparison tool checks two feature
+    requirements, not production performance or every SKU limit.
   </p>
   <ul>
     <li><strong>Use Basic</strong> when registry traffic is modest and you do not need Premium-only features such as geo-replication.</li>
@@ -104,13 +124,10 @@ const faqs = [
     in GiB: 10 for Basic, 100 for Standard, and 500 for Premium.
   </p>
   <p>
-    <strong>Illustrative arithmetic, not an Azure price quote:</strong> suppose your selected tier costs $1/day,
-    includes 100 GiB, and your average usage stays at 80 GiB for a 30-day month. The tier line is $30 and excess
-    storage is zero, not 80 × a separate storage rate. If average usage rises to 130 GiB and your hypothetical
-    excess rate is $0.003/GiB-day, the additional line is 30 GiB × 30 days × $0.003 = $2.70, giving $32.70
-    before networking, replication, taxes, or discounts. These invented rates demonstrate the formula only;
-    replace them with your regional quote and its billing units. Varying daily usage requires summing daily excess,
-    not assuming the month-end snapshot was stored all month.
+    Do not charge included storage twice. The base comparison above intentionally stops before excess-storage arithmetic:
+    Azure documents included capacity in GiB while its retail storage meter uses GB/month, and the exact treatment must
+    match the current regional meter and billing period. Once that contract is confirmed, calculate only the measured
+    excess for each period; do not treat a month-end snapshot as if it was stored all month.
   </p>
   <p>
     The <a href="https://learn.microsoft.com/azure/container-registry/container-registry-skus">official SKU limits</a>

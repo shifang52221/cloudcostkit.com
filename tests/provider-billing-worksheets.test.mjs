@@ -9,11 +9,11 @@ test("provider guides answer billing before inferred adjacent tool links", () =>
   }
 });
 
-test("ACR worksheet explicitly excludes included storage and avoids invented live rates", () => {
+test("ACR worksheet uses dated official base rates and avoids unsupported overage claims", () => {
   const source = read("azure-container-registry-pricing");
-  assert.match(source, /Illustrative arithmetic, not an Azure price quote/);
-  assert.match(source, /not an ACR tier calculator/);
-  assert.match(source, /do not invent GET\/PUT fees/);
+  assert.match(source, /Azure Retail Prices API snapshot/);
+  assert.match(source, /base-price snapshot: East US \/ USD/i);
+  assert.match(source, /does not calculate overage|stops before excess-storage arithmetic/i);
   assert.equal(1 * 30 + Math.max(80 - 100, 0) * 30 * 0.003, 30);
   assert.equal(1 * 30 + Math.max(130 - 100, 0) * 30 * 0.003, 32.7);
 });

@@ -1,0 +1,46 @@
+{
+  "retrievedAt": "2026-11-29T03:58:37.232Z",
+  "region": "eastus",
+  "currency": "USD",
+  "sourceUrl": "https://prices.azure.com/api/retail/prices?currencyCode=%27USD%27&%24filter=armRegionName+eq+%27eastus%27+and+serviceName+eq+%27Container+Registry%27",
+  "featuresSource": "https://learn.microsoft.com/azure/container-registry/container-registry-skus",
+  "scope": "Base registry units only; included capacity/features must be checked against SKU documentation.",
+  "tiers": [
+    {
+      "name": "Basic",
+      "includedGiB": 10,
+      "dailyUsd": 0.1666,
+      "meterId": "5c9e7a65-5784-494c-9718-7749d4075dd9",
+      "meterName": "Basic Registry Unit",
+      "productName": "Container Registry",
+      "skuId": "DZH318Z0BQV5/0025",
+      "unit": "1/Day",
+      "priceType": "Consumption",
+      "effectiveStartDate": "2018-01-01T00:00:00Z"
+    },
+    {
+      "name": "Standard",
+      "includedGiB": 100,
+      "dailyUsd": 0.6666,
+      "meterId": "984c39d8-2499-4233-8a97-fb002a809f8f",
+      "meterName": "Standard Registry Unit",
+      "productName": "Container Registry",
+      "skuId": "DZH318Z0BQV5/0029",
+      "unit": "1/Day",
+      "priceType": "Consumption",
+      "effectiveStartDate": "2018-01-01T00:00:00Z"
+    },
+    {
+      "name": "Premium",
+      "includedGiB": 500,
+      "dailyUsd": 1.6666,
+      "meterId": "2f8e1105-47d0-4105-a934-b2175c766a71",
+      "meterName": "Premium Registry Unit",
+      "productName": "Container Registry",
+      "skuId": "DZH318Z0BQV5/0010",
+      "unit": "1/Day",
+      "priceType": "Consumption",
+      "effectiveStartDate": "2018-01-01T00:00:00Z"
+    }
+  ]
+}

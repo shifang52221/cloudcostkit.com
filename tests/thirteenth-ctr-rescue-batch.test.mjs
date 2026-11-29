@@ -46,7 +46,7 @@ test("ACR pricing page uses sharper SERP wording and first-screen promise", () =
   );
   assert.match(
     azureContainerRegistryPricingPage,
-    /updated on 2026-06-19/i,
+    /Dated base-price snapshot: East US \/ USD/i,
   );
 });
 
