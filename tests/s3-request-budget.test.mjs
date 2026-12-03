@@ -18,3 +18,10 @@ test("request-only page no longer mounts the generic storage calculator", () => 
   assert.match(page, /<S3RequestWorksheet client:load/);
   assert.doesNotMatch(page, /ObjectStorageCostCalculator/);
 });
+test("breakdown pairs each operation with a right-aligned fee in a semantic table", () => {
+  const component = readFileSync(new URL("../src/components/calculators/S3RequestCost.tsx", import.meta.url), "utf8");
+  assert.match(component, /data-s3-request-breakdown/);
+  assert.match(component, /scope="row"/);
+  assert.match(component, /<td className="num">/);
+  assert.doesNotMatch(component, /<dl>/);
+});

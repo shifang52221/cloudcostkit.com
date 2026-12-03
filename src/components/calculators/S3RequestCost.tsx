@@ -45,7 +45,15 @@ export function S3RequestCostCalculator() {
       <div role="status" aria-live="polite">
         {result.error ? <p>{result.error}</p> : <>
           <div className="kpi"><div className="k">Enabled request lines subtotal</div><div className="v" data-s3-request-total>{formatCurrency2(result.total ?? 0)}</div></div>
-          <dl>{rows.map((r, i) => <React.Fragment key={names[i]}><dt>{names[i]}</dt><dd>{r.enabled ? formatCurrency2(result.costs[i] ?? 0) : "Excluded"}</dd></React.Fragment>)}</dl>
+          <div role="region" aria-label="Request fee breakdown" tabIndex={0} style={{ overflowX: "auto", marginTop: 12 }}>
+            <table className="table" data-s3-request-breakdown>
+              <thead><tr><th scope="col">Request type</th><th scope="col">Monthly fee</th></tr></thead>
+              <tbody>{rows.map((r, i) => <tr key={names[i]}>
+                <th scope="row" style={{ fontWeight: 650 }}>{names[i]}</th>
+                <td className="num">{r.enabled ? formatCurrency2(result.costs[i] ?? 0) : <span className="muted">Excluded</span>}</td>
+              </tr>)}</tbody>
+            </table>
+          </div>
         </>}
       </div>
       <p className="hint">Excludes stored capacity, data transfer, retrieval bytes, replication, minimum-duration charges, free-tier allowances, discounts and taxes. No storage fee is added here. Toolbar save/share/reset applies to this worksheet. Older ObjectStorageCost scenario keys are not migrated; re-enter request counts and rates once. Do not include confidential values in shared URLs.</p>
