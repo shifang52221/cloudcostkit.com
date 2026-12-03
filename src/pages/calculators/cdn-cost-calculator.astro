@@ -29,6 +29,7 @@ const description =
     "Modeled total = edge bandwidth cost + request-fee cost + estimated origin egress exposure.",
     "Bandwidth share vs request share tells you whether bytes or request units dominate the edge bill.",
     "Origin egress share shows how much cache misses or refill overhead still leak cost back to the origin.",
+    "Estimated origin GB = delivered GB x (1 - byte hit rate) x (1 + refill overhead). Request hit rate is not a byte ratio; reconcile the approximation against measured origin traffic.",
     "Peak-month modeling keeps launch or incident traffic from disappearing into one average month.",
   ]}
   faqs={[
@@ -46,10 +47,10 @@ const description =
     },
     {
       q: "What should I validate before using the output in planning?",
-      a: "Confirm edge GB, request units, cache hit rate, and origin pricing against billing, analytics, or a written traffic assumption set. Then compare baseline and peak separately.",
+      a: "Confirm edge GB, request units, byte cache hit rate (not request hit rate), and origin pricing against billing, analytics, or written assumptions. Reconcile estimated origin GB with measured bytes, then compare baseline and peak separately. Set origin rate to zero only for a verified included or exempt path, not an unknown charge.",
     },
   ]}
-  lastUpdated="2026-06-19"
+  lastUpdated="2026-12-03"
   related={[
     { href: "/guides/cdn-costs", label: "Guide: CDN cost diagnosis" },
     { href: "/calculators/cdn-bandwidth-cost-calculator", label: "Edge bandwidth calculator" },

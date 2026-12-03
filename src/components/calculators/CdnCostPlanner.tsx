@@ -4,6 +4,7 @@ import { estimateEgressCost } from "../../lib/calc/egress";
 import { estimateRequestCostPer10k } from "../../lib/calc/requests";
 import { formatCurrency2, formatNumber } from "../../lib/format";
 import { clamp } from "../../lib/math";
+import { estimateOriginGb } from "../../lib/cdn-origin-model.js";
 
 type PlannerPreset = {
   id: string;
@@ -117,14 +118,14 @@ const PRESET_IDS = ["", ...PRESETS.map((preset) => preset.id)];
 
 const presetGrid: React.CSSProperties = {
   display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))",
   gap: 8,
   marginTop: 8,
 };
 
 const helperGrid: React.CSSProperties = {
   display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(180px, 100%), 1fr))",
   gap: 10,
   marginTop: 8,
   alignItems: "end",
@@ -155,9 +156,7 @@ function estimatePlanner({
     requestsPerMonth: clamp(requestsPerMonth, 0, 1e18),
     pricePer10kUsd: clamp(requestPricePer10kUsd, 0, 1e9),
   }).costUsd;
-  const missRate = 1 - clamp(cacheHitRatePct, 0, 100) / 100;
-  const effectiveOriginFactor = missRate * (1 + clamp(originOverheadPct, 0, 200) / 100);
-  const originGbPerMonth = clamp(edgeGbPerMonth, 0, 1e12) * effectiveOriginFactor;
+  const originGbPerMonth = estimateOriginGb(edgeGbPerMonth, cacheHitRatePct, originOverheadPct);
   const originCostUsd = originGbPerMonth * clamp(originPricePerGbUsd, 0, 1e6);
   const totalCostUsd = bandwidthCost + requestCost + originCostUsd;
   const bandwidthSharePct = totalCostUsd > 0 ? (bandwidthCost / totalCostUsd) * 100 : 0;
@@ -334,12 +333,12 @@ export function CdnCostPlanner() {
             }} />
           </div>
           <div className="field field-3">
-            <div className="label">Cache hit rate (%)</div>
-            <input type="number" inputMode="decimal" value={cacheHitRatePct} min={0} max={100} step={1} onChange={(e) => {
+            <label className="label" htmlFor="cdn-byte-hit">Byte cache hit rate (%)</label>
+            <input id="cdn-byte-hit" type="number" inputMode="decimal" value={cacheHitRatePct} min={0} max={100} step={1} onChange={(e) => {
               setActiveScenarioId("");
               setCacheHitRatePct(+e.target.value);
             }} />
-            <div className="hint">Lower hit rate raises origin egress exposure.</div>
+            <div className="hint">Use a byte-based ratio, not request hit rate. Object sizes can differ: 90% of requests cached does not mean 90% of bytes cached. This is a planning proxy; verify against measured origin bytes, range/compression behavior and billing. Existing saved percentages are retained, not automatically converted: recheck their byte basis before using an older scenario.</div>
           </div>
           <div className="field field-3">
             <div className="label">Origin rate ($ / GB)</div>
@@ -378,8 +377,8 @@ export function CdnCostPlanner() {
                   }} />
                 </div>
                 <div>
-                  <div className="label" style={{ fontSize: 13 }}>Peak hit rate (%)</div>
-                  <input type="number" inputMode="decimal" value={peakHitRatePct} min={0} max={100} step={1} onChange={(e) => {
+                  <label className="label" htmlFor="cdn-peak-byte-hit" style={{ fontSize: 13 }}>Peak byte hit rate (%)</label>
+                  <input id="cdn-peak-byte-hit" type="number" inputMode="decimal" value={peakHitRatePct} min={0} max={100} step={1} onChange={(e) => {
                     setActiveScenarioId("");
                     setPeakHitRatePct(+e.target.value);
                   }} />
@@ -422,7 +421,7 @@ export function CdnCostPlanner() {
             <div className="v">{baseline.dominantSurface}</div>
           </div>
         </div>
-        <div style={{ marginTop: 12 }}>
+        <div role="region" aria-label="CDN baseline and peak cost breakdown" tabIndex={0} style={{ marginTop: 12, overflowX: "auto" }}>
           <table className="table">
             <thead>
               <tr>

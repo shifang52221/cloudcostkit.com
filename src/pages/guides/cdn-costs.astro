@@ -34,7 +34,8 @@ const cdnGuides = GUIDES.filter((g) => (g.topics || []).includes("cdn") && g.can
   title={title}
   description={description}
   canonicalPath="/guides/cdn-costs"
-  lastUpdated="2026-06-19"
+  lastUpdated="2026-12-03"
+  openingAssist={false}
   faqs={faqs}
 >
   <p class="muted">
@@ -73,28 +74,31 @@ const cdnGuides = GUIDES.filter((g) => (g.topics || []).includes("cdn") && g.can
     <li>If cache hit rate is weak or unstable, <strong>origin egress</strong> can erase expected CDN savings.</li>
   </ul>
 
-  <h2>Guide first or calculator first?</h2>
-  <ul>
-    <li><strong>Use this guide first</strong> when you still need to define the bill boundary.</li>
-    <li><strong>Use the full CDN planner</strong> when bandwidth, request, and origin surfaces all need to stay visible in one model.</li>
-    <li><strong>Use the narrow calculators</strong> when one line item is already clearly isolated and you need deeper math on that slice.</li>
-  </ul>
-  <p class="muted">
-    Keep the layers separate on purpose: use this page for bill diagnosis, use the provider comparison page when the
-    real decision is vendor choice, use the per-GB page when bandwidth-rate math is your first filter, and use the
-    request or origin pages when one narrower surface clearly owns the question.
-  </p>
+  <h2>Worked example: find the line that changes the decision</h2>
+  <p>Fictional workload and rates, not a provider quote: 10,000 delivered GB/month at $0.05/GB,
+    100 million requests at $0.01/10,000, 90% byte hit rate, 10% refill overhead and $0.08/GB billed origin transfer.</p>
+  <div role="region" aria-label="Worked CDN fee breakdown" tabindex="0" style="overflow-x:auto">
+    <table class="table"><thead><tr><th>Line</th><th>Calculation</th><th>Monthly cost</th></tr></thead><tbody>
+      <tr><th scope="row">Edge bandwidth</th><td>10,000 × $0.05</td><td class="num">$500.00</td></tr>
+      <tr><th scope="row">Requests</th><td>100,000,000 / 10,000 × $0.01</td><td class="num">$100.00</td></tr>
+      <tr><th scope="row">Origin</th><td>10,000 × 10% × 1.10 = 1,100 GB; × $0.08</td><td class="num">$88.00</td></tr>
+      <tr><th scope="row">Modeled sum</th><td>Bandwidth + requests + origin</td><td class="num">$688.00</td></tr>
+    </tbody></table>
+  </div>
+  <p>Bandwidth dominates this example. If the same byte volume instead requires one billion small-object requests,
+    request fees become $1,000 and the sum becomes $1,588: requests now dominate. If the origin path is verified
+    as included/exempt, an origin rate of zero gives $600 for the original workload. An unknown charge is not zero.
+    WAF, logs, image processing, commitments, free allowances, taxes and other services are excluded.</p>
+  <h3>Why request hit rate cannot be used as byte hit rate</h3>
+  <p>Nine cached responses of 1 MB and one uncached response of 91 MB produce a 90% request hit rate but only
+    9% byte hit rate. With no overhead, 91 MB must come from origin, not 10 MB. Use byte measurements or a clearly
+    stated byte-based assumption. The planner's estimate remains an approximation: range requests, compression,
+    cache revalidation and refill patterns can make actual origin bytes differ.</p>
+  <p>Use the <a href="/calculators/cdn-cost-calculator/">full planner</a> to reproduce these lines;
+    <a href="/guides/cdn-cost-comparison/">provider comparison</a> still needs matching workload assumptions,
+    and <a href="/guides/estimate-cdn-bandwidth-gb-per-month/">bandwidth measurement</a> explains where volume comes from.</p>
 
-  <h2>Keep the CDN guide cluster separated on purpose</h2>
-  <p class="muted">
-    Provider choice belongs on <a href="/guides/cdn-cost-comparison/">comparison</a>. Blended bandwidth-rate math
-    belongs on <a href="/guides/cdn-cost-per-gigabyte/">per-GB pricing</a>. Request-fee math belongs on{" "}
-    <a href="/guides/cdn-request-pricing/">request pricing</a>. Traffic evidence belongs on{" "}
-    <a href="/guides/estimate-cdn-bandwidth-gb-per-month/">bandwidth measurement</a>. Concept confusion belongs on{" "}
-    <a href="/guides/origin-egress-vs-cdn-bandwidth/">origin egress vs CDN bandwidth</a>.
-  </p>
-
-  <h2>High-value mistakes that make CDN pages look low-trust</h2>
+  <h2>Mistakes that change the estimated bill</h2>
   <ul>
     <li>Mixing <strong>edge bandwidth</strong> and <strong>origin egress</strong> into one delivery number.</li>
     <li>Hiding <strong>request-unit mistakes</strong> inside a bandwidth estimate, especially per 10k vs per 1M confusion.</li>
