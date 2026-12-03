@@ -10,7 +10,7 @@ const description =
   title={title}
   description={description}
   canonicalPath="/calculators/aws-fargate-vs-ec2-cost-calculator"
-  intro="This generic Fargate versus EC2 calculator keeps the same workload shape on both sides and compares compute economics before platform-specific details. Model Fargate as vCPU-hours plus memory GB-hours, model EC2 as instance-hours at your blended $/hour, then compare baseline vs peak. Use the ECS-specific calculator when host packing, daemon tasks, or cluster overhead are part of the decision."
+  intro="Compare Fargate and EC2 compute charges using separately entered task and instance counts. You must establish the same workload shape and feasible capacity yourself: this engine does not derive an equivalent EC2 fleet or model placement. The ECS page uses this same engine with additional planning guidance, not an ECS-specific sizing calculator."
   examples={[
     "6 tasks at 0.5 vCPU and 1 GB running 24 hours/day for 30 days vs 3 instances at $0.18/hr.",
     "If EC2 is underutilized, Fargate can be cheaper; if EC2 is packed efficiently with commitments, EC2 often wins.",
@@ -72,7 +72,7 @@ const description =
     <ul>
       <li><strong>Compare here</strong>: running task capacity, EC2 utilization, commitments, and burst headroom.</li>
       <li><strong>Keep separate</strong>: storage, networking, logging, and other non-compute lines.</li>
-      <li><strong>Move to the ECS page</strong> when task placement, daemon workloads, host density, or cluster overhead changes the result.</li>
+      <li><strong>Read the ECS page</strong> for task placement, daemon workload and headroom considerations; it uses this same engine and does not calculate those constraints.</li>
     </ul>
 
     <h2 style="margin-top:0">Use this when your search is really "EC2 vs Fargate pricing"</h2>
@@ -111,6 +111,7 @@ const description =
     </ul>
 
     <h2>Baseline vs burst-capacity comparisons</h2>
+    <div role="region" aria-label="Runtime comparison assumptions" tabindex="0" style="overflow-x:auto">
     <table>
       <thead>
         <tr>
@@ -135,6 +136,7 @@ const description =
         </tr>
       </tbody>
     </table>
+    </div>
 
     <h2>How to review the first month after choosing a side</h2>
     <ul>

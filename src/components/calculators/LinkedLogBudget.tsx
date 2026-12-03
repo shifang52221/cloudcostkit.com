@@ -52,11 +52,16 @@ export function LinkedLogBudget() {
       <div role="status" aria-live="polite">
         {invalid ? <p>Enter non-negative values within the input limits. Billing days must be a whole number from 1 to 31; retention must be a whole number from 0 to 3,650. No budget is shown until corrected.</p> : <>
           <div className="kpi"><div className="k">Ingestion + steady-state storage{includeScan ? " + scan" : " (scan excluded)"}</div><div className="v" data-log-total>{formatCurrency2(total)}</div></div>
-          <dl>
-            <dt>Ingestion: {formatNumber(log.monthlyIngestGb)} GB × ${ingestRate}/GB</dt><dd data-log-ingest>{formatCurrency2(log.ingestCostUsd)}</dd>
-            <dt>Retained storage: {formatNumber(log.storedGbSteadyState)} GB × ${storageRate}/GB-month</dt><dd data-log-storage>{formatCurrency2(log.storageCostUsd)}</dd>
-            <dt>Scan/search</dt><dd>{includeScan ? `${formatNumber(scan.monthlyGbScanned)} GB × $${scanRate}/GB = ${formatCurrency2(scan.monthlyCostUsd)}` : "Excluded, not assumed free"}</dd>
-          </dl>
+          <div role="region" aria-label="Logging cost breakdown" tabIndex={0} style={{ overflowX: "auto", marginTop: 12 }}>
+            <table className="table" data-log-breakdown>
+              <thead><tr><th scope="col">Cost line / calculation</th><th scope="col">Monthly fee</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Ingestion<br /><span className="hint">{formatNumber(log.monthlyIngestGb)} GB × ${ingestRate}/GB</span></th><td className="num" data-log-ingest>{formatCurrency2(log.ingestCostUsd)}</td></tr>
+                <tr><th scope="row">Retained storage<br /><span className="hint">{formatNumber(log.storedGbSteadyState)} GB × ${storageRate}/GB-month</span></th><td className="num" data-log-storage>{formatCurrency2(log.storageCostUsd)}</td></tr>
+                <tr><th scope="row">Scan/search{includeScan && <><br /><span className="hint">{formatNumber(scan.monthlyGbScanned)} GB × ${scanRate}/GB</span></>}</th><td className="num">{includeScan ? formatCurrency2(scan.monthlyCostUsd) : <span className="muted">Excluded, not assumed free</span>}</td></tr>
+              </tbody>
+            </table>
+          </div>
           <p className="hint">At unchanged volume and rate, 7 fewer retention days would reduce steady-state storage by {formatCurrency2(volume * Math.min(7, retention) * storageRate)}/month. This is arithmetic, not a recommendation to shorten required retention.</p>
         </>}
       </div>

@@ -10,4 +10,7 @@ test("log total page uses one linked island instead of independent calculators",
   assert.match(component, /Excluded, not assumed free/);
   assert.match(component, /not a first-month ramp-up/);
   assert.match(component, /aria-live="polite"/);
+  assert.match(component, /data-log-breakdown/);
+  assert.match(component, /<td className="num" data-log-ingest>/);
+  assert.doesNotMatch(component, /<dl>/);
 });
