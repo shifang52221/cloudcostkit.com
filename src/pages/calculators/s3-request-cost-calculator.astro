@@ -1,6 +1,6 @@
 ---
 import CalculatorLayout from "../../layouts/CalculatorLayout.astro";
-import { ObjectStorageCostCalculator } from "../../components/calculators/ObjectStorageCost";
+import { S3RequestCostCalculator as S3RequestWorksheet } from "../../components/calculators/S3RequestCost";
 
 const title = "S3 Request Cost Calculator";
 const description =
@@ -10,6 +10,7 @@ const description =
   title={title}
   description={description}
   canonicalPath="/calculators/s3-request-cost-calculator"
+  nextStepsPlacement="after-tool"
   intro="This calculator is the S3 request-class bill-conversion page: use it after GET, PUT, LIST, HEAD, multipart, or other request counts are credible enough to convert into monthly request-fee lines. It does not own request discovery, storage GB-month, egress, replication, or the full S3 bill model."
   examples={[
     "50M GET + 5M PUT per month at your per-1k pricing -> estimate monthly request fees.",
@@ -17,8 +18,8 @@ const description =
   ]}
   includes={[
     "Request fee estimate for S3-like GET, PUT, LIST, HEAD, multipart, and metadata-heavy operations using per-1k pricing.",
-    "Optional RPS-based request estimator when a request count is almost ready but still needs a quick conversion.",
-    "Optional request mix presets.",
+    "Separate enabled operation rows with rates per 1,000, 10,000, or 1,000,000 requests.",
+    "Automatic request-only subtotal with excluded rows explicitly marked.",
     "A quick way to decide whether S3 request classes are noise or a meaningful line item inside the larger storage bill.",
   ]}
   excludes={[
@@ -27,8 +28,8 @@ const description =
   ]}
   how={[
     "Request cost = (requests / 1,000) x price per 1,000 for each request type.",
-    "If you have multiple request classes (for example, LIST/HEAD/select), model them as separate scenarios and sum.",
-    "If your provider prices per 10k/1M instead of per 1k, convert the rate to a per-1k equivalent.",
+    "Enable applicable request rows and avoid counting an API operation twice across categories. The worksheet sums enabled lines.",
+    "Choose the rate unit printed in your pricing source instead of manually converting per-10k or per-million rates.",
   ]}
   faqs={[
     {
@@ -44,7 +45,7 @@ const description =
       a: "Use storage access logs, metrics, or billing exports. If you only have RPS, convert it with the RPS-to-monthly requests calculator, then split by request type using observed proportions.",
     },
   ]}
-  lastUpdated="2026-02-07"
+  lastUpdated="2026-11-29"
   related={[
     { href: "/calculators/object-storage-cost-calculator", label: "Object storage cost" },
     { href: "/calculators/rps-to-monthly-requests-calculator", label: "RPS to monthly requests" },
@@ -54,7 +55,7 @@ const description =
     { href: "/guides/s3-crr-vs-srr-cost", label: "S3 CRR vs SRR cost" },
   ]}
 >
-  <ObjectStorageCostCalculator client:load />
+  <S3RequestWorksheet client:load />
   <div class="prose" style="margin-top:18px">
     <h2 style="margin-top:0">S3 request cost is mostly an operation-mix problem, not a generic storage problem</h2>
     <p class="muted" style="margin-top:8px">
@@ -93,6 +94,7 @@ const description =
     </ul>
 
     <h2>Baseline vs metadata-heavy request scenarios</h2>
+    <div role="region" aria-label="Request scenario assumptions" tabindex="0" style="overflow-x:auto">
     <table>
       <thead>
         <tr>
@@ -117,6 +119,7 @@ const description =
         </tr>
       </tbody>
     </table>
+    </div>
 
     <h2>How to review the first real S3 request month</h2>
     <ul>

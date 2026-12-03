@@ -18,7 +18,7 @@ test("only explicit task-first pages opt into after-tool recommendations", () =>
   const dir = new URL("../src/pages/calculators/", import.meta.url);
   const pilots = readdirSync(dir).filter((f) => f.endsWith(".astro") &&
     readFileSync(new URL(f, dir), "utf8").includes('nextStepsPlacement="after-tool"'));
-  assert.deepEqual(pilots.sort(), ["log-cost-calculator.astro", "log-ingestion-cost-calculator.astro", "storage-pricing-calculator.astro"]);
+  assert.deepEqual(pilots.sort(), ["log-cost-calculator.astro", "log-ingestion-cost-calculator.astro", "s3-request-cost-calculator.astro", "storage-pricing-calculator.astro"]);
 });
 
 test("extracted recommendations retain link normalization and bounded counts", () => {
