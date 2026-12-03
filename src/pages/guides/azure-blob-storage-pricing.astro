@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     q: "How do I estimate quickly?",
-    a: "Start with average stored GB, expected monthly egress, and a rough request count (reads/writes). Add redundancy/replication as a separate line item.",
+    a: "Select the region, access tier, account type and redundancy SKU first. Apply that SKU capacity rate once to billed storage, then add applicable operations, retrieval, geo-replication transfer and egress. Do not multiply a redundancy-inclusive capacity price by the physical replica count.",
   },
   {
     q: "How do I validate the estimate?",
@@ -24,7 +24,8 @@ const faqs = [
   title={title}
   description={description}
   canonicalPath="/guides/azure-blob-storage-pricing"
-  lastUpdated="2026-01-27"
+  lastUpdated="2026-12-03"
+  openingAssist={false}
   faqs={faqs}
 >
   <p>
@@ -34,6 +35,9 @@ const faqs = [
   </p>
 
   <h2>1) Storage (GB-month)</h2>
+  <p><strong>Start with the selected SKU, not a copy count.</strong> Capacity pricing depends on region, access tier,
+    account type and redundancy (LRS, ZRS, GRS or another supported option). Use the capacity price for that option
+    once; Azure's managed redundant copies are not separately purchased copies to multiply into the same rate.</p>
   <p>
     Use average stored GB over the month (GB-month). If the dataset is growing, average is more accurate than end-of-month
     size. Split by tier (hot/cool/archive) if you know the mix.
@@ -53,11 +57,16 @@ const faqs = [
 
   <h2>3) Redundancy and replication</h2>
   <p>
-    Redundancy choices (e.g., zone-redundant or geo-redundant strategies) can affect both storage and transfer. Treat
-    replication as its own line: replicated GB-month and replicated GB transferred.
+    Distinguish built-in redundancy from an explicit second storage account. The selected redundancy SKU already
+    determines the capacity rate. Do not add another full dataset at the same rate just because Azure maintains copies.
+    Geo-redundant options can also incur a separate geo-replication data transfer charge for replicated writes;
+    Microsoft also documents transfer charges for applicable changes of redundancy setting. This is not ordinary
+    client download traffic and should not be counted twice as internet egress.
   </p>
   <p>
-    Tool: <a href="/calculators/storage-replication-cost-calculator/">Storage replication cost calculator</a>.
+    Use the <a href="/calculators/storage-replication-cost-calculator/">replication worksheet</a> only for a confirmed,
+    separately billed transfer volume and matching rate. It does not select an Azure redundancy SKU or calculate
+    destination capacity, operation charges, or all object-replication costs.
   </p>
 
   <h2>4) Retrieval and data movement</h2>
@@ -88,7 +97,7 @@ const faqs = [
       <strong>Object size</strong>: many small objects increase operation costs and operational overhead.
     </li>
     <li>
-      <strong>Redundancy</strong>: replication choices affect both storage and transfer. Treat them as separate line items.
+      <strong>Redundancy</strong>: choose the matching capacity SKU once, then identify any separately billed geo-replication transfer or explicit destination resources.
     </li>
     <li>
       <strong>Delivery path</strong>: CDN bandwidth and origin egress are different GB; do not double-count.
@@ -104,7 +113,7 @@ const faqs = [
       <strong>Operations</strong> = read ops + write ops (split by request class if needed)
     </li>
     <li>
-      <strong>Replication</strong> = replicated GB-month + replicated GB transferred
+      <strong>Replication</strong> = applicable separately billed geo-replication transfer; add destination capacity only for explicit separately billed resources, not built-in copies
     </li>
     <li>
       <strong>Transfer</strong> = internet egress + CDN origin egress + cross-region (modeled separately)
@@ -123,12 +132,13 @@ const faqs = [
   <h2>Validation checklist</h2>
   <ul>
     <li>Confirm whether you are estimating GB or GiB and keep units consistent end-to-end.</li>
-    <li>Separate storage, requests, replication, and egress into distinct line items (no blended assumptions).</li>
+    <li>Separate SKU capacity, operations, applicable replication transfer and client egress without adding built-in redundant copies a second time.</li>
     <li>When using a CDN, validate origin egress separately from edge bandwidth.</li>
     <li>After one cycle, reconcile usage types (storage vs operations vs transfer) against the model and keep a peak scenario.</li>
   </ul>
 
   <h2>Related tools</h2>
+  <p class="muted">These are generic effective-rate worksheets, not complete Azure Blob quotes. This guide verifies billing boundaries, not current regional price tables. Read/write rates, retrieval, early deletion and other tier rules must be checked against your selected SKU.</p>
   <div class="btn-row">
     <a class="btn" href="/calculators/object-storage-cost-calculator/">Object storage</a>
     <a class="btn" href="/calculators/api-request-cost-calculator/">API requests</a>
@@ -146,6 +156,7 @@ const faqs = [
 
   <h2>Sources</h2>
   <ul>
+    <li><a href="https://learn.microsoft.com/azure/storage/common/storage-redundancy" rel="nofollow noopener" target="_blank">Azure Storage redundancy and supported configurations</a></li>
     <li>
       <a href="https://azure.microsoft.com/pricing/details/storage/blobs/" target="_blank" rel="nofollow noopener">
         Azure Blob Storage pricing

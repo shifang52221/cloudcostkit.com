@@ -1,0 +1,9 @@
+# Blob and ECS billing boundary review
+
+Official sources retrieved: Azure Blob pricing, Microsoft Storage redundancy documentation, AWS ECS pricing, ECS Managed Instances pricing, ECS Anywhere pricing. Dynamic Azure dollar placeholders were not treated as rates; no numerical regional price claim introduced.
+
+Blob: removed blanket instruction to add replicated capacity on top of redundancy-inclusive storage SKU pricing. Start with the selected account/region/tier/redundancy meter once. Distinguish separately billed geo-replication transfer for applicable writes/conversions and explicit separate-account destination resources from built-in managed copies. Generic replication tool does not calculate full Azure redundancy pricing. Revised FAQ, checklist and worksheet consistently, added exact redundancy reference. No claim to have refreshed all Blob prices/features.
+
+ECS: answered no additional ECS management fee for standard EC2/Fargate options, with infrastructure still charged; separately described Managed Instances management fees and Anywhere external-instance charges. Linked exact official sources. Warned that current compute-only tools do not automatically model those fees or equivalent-capacity placement. This is not an exhaustive catalog of every ECS deployment mode.
+
+Both pages disable inferred opening tool links and use the actual revision date. Existing URLs/robots unchanged; no new tool. Chrome desktop/390/320px verified visible answers, references and no document overflow. An ECS raw source URL initially overflowed 320px by 2px; replaced visible label, same target. Full suite 361 tests passed, type check 535 files zero errors/warnings and six hints, final production build passed. Deployment/live checks remain separate. These fixes address factual usefulness, not a guaranteed AdSense outcome or complete site-quality review.

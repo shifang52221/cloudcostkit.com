@@ -9,11 +9,12 @@ const description =
   title={title}
   description={description}
   canonicalPath="/guides/aws-ecs-pricing"
-  lastUpdated="2026-02-23"
+  lastUpdated="2026-12-03"
+  openingAssist={false}
   faqs={[
     {
       q: "Does ECS itself have a separate charge?",
-      a: "Most ECS bills are dominated by underlying compute (EC2 or Fargate) plus networking and logs. The best model is compute plus the infrastructure around it.",
+      a: "For ECS orchestration with standard EC2 or Fargate compute options, there is no additional ECS management fee; underlying resources are still billed. ECS Managed Instances adds its own management fee on top of EC2. ECS Anywhere has external-instance charges. Check the selected option rather than assuming every ECS deployment is free to manage.",
     },
     {
       q: "What's the biggest ECS modeling mistake?",
@@ -21,6 +22,15 @@ const description =
     },
   ]}
 >
+  <h2 style="margin-top:0">Does ECS itself cost money?</h2>
+  <p>For standard EC2 and Fargate compute options, AWS lists no additional ECS management fee. This does not mean
+    instances, task resources, storage or networking are free. <strong>ECS Managed Instances</strong> has a separate
+    per-instance management fee in addition to EC2; that fee is independent of the EC2 purchase option.
+    <strong>ECS Anywhere</strong> has charges for connected external instances. Verify the selected operating model
+    before comparing estimates.</p>
+  <p class="muted">Our EC2/Fargate comparison isolates entered compute rates and counts. It does not automatically
+    add Managed Instances or Anywhere fees, derive task placement, or produce a complete ECS quote. Do not use its
+    smaller subtotal as proof that one deployment can deliver equivalent capacity at a lower total cost.</p>
   <p>
     Use this page when you need to decide what belongs inside the ECS bill before you debate task sizing, support line
     items, or scaling fixes.
@@ -133,16 +143,18 @@ const description =
 
   <h2>Sources</h2>
   <ul>
+    <li><a href="https://aws.amazon.com/ecs/managed-instances/pricing/" rel="nofollow noopener" target="_blank">ECS Managed Instances management charges</a></li>
+    <li><a href="https://aws.amazon.com/ecs/anywhere/pricing/" rel="nofollow noopener" target="_blank">ECS Anywhere external-instance pricing</a></li>
     <li>
       ECS pricing:{" "}
       <a href="https://aws.amazon.com/ecs/pricing/" rel="nofollow noopener" target="_blank">
-        aws.amazon.com/ecs/pricing
+        Amazon ECS official pricing
       </a>
     </li>
     <li>
       Fargate pricing:{" "}
       <a href="https://aws.amazon.com/fargate/pricing/" rel="nofollow noopener" target="_blank">
-        aws.amazon.com/fargate/pricing
+        AWS Fargate official pricing
       </a>
     </li>
   </ul>
