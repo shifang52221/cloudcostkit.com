@@ -37,6 +37,7 @@ export function StorageReplicationCostCalculator() {
     <div className="calc-grid">
       <div className="panel">
         <h3>Inputs</h3>
+        <p className="hint">One movement/feature fee only: copied volume × your effective rate. Defaults and presets are illustrative, not live provider pricing. This does not calculate destination storage, requests, replication coverage, copy duration, or a complete S3 bill.</p>
         <div className="form">
           <div className="field field-3">
             <div className="label">Replicated data (GB / month)</div>
@@ -91,7 +92,7 @@ export function StorageReplicationCostCalculator() {
                 type="button"
                 onClick={() => setWriteGbPerDay(Math.round(estimatedWriteGbPerDayFromEvents * 100) / 100)}
               >
-                Use estimate
+                Apply events as GB/day
               </button>
             </div>
             <div className="hint">Est {formatNumber(estimatedWriteGbPerDayFromEvents, 2)} GB/day.</div>
@@ -103,10 +104,11 @@ export function StorageReplicationCostCalculator() {
                 type="button"
                 onClick={() => setReplicatedGbPerMonth(Math.round(estimatedReplicatedGbPerMonth))}
               >
-                Use estimate
+                Apply daily GB as monthly volume
               </button>
             </div>
             <div className="hint">Est {formatNumber(estimatedReplicatedGbPerMonth, 0)} GB/month.</div>
+            <div className="hint">Uses 30.4 days. Helpers do not update the priced volume until applied. Helper inputs are not saved; share links retain the final monthly volume and rate.</div>
           </div>
           <div className="field field-3">
             <div className="label">Price ($ / GB)</div>
@@ -118,7 +120,7 @@ export function StorageReplicationCostCalculator() {
               step={0.001}
               onChange={(e) => setPricePerGbUsd(+e.target.value)}
             />
-            <div className="hint">Replication can be priced as cross-region transfer or as a feature fee.</div>
+            <div className="hint">Use a verified rate for this path and unit. If your effective rate already includes a feature/transfer charge, do not add it again elsewhere.</div>
           </div>
 
           <div className="field field-3" style={{ alignSelf: "end" }}>
@@ -213,7 +215,7 @@ export function StorageReplicationCostCalculator() {
         <h3>Results</h3>
         <div className="kpis">
           <div className="kpi">
-            <div className="k">Estimated monthly replication cost</div>
+            <div className="k">Movement/feature fee subtotal</div>
             <div className="v">{formatCurrency2(result.monthlyCostUsd)}</div>
           </div>
           <div className="kpi">
@@ -221,9 +223,10 @@ export function StorageReplicationCostCalculator() {
             <div className="v">{formatNumber(result.replicatedGbPerMonth, 0)} GB</div>
           </div>
         </div>
+        <p className="hint">Not a total replication budget. Add only separately billed destination resources, request charges and other services. Initial copies/backfills may include a full selected dataset; peak mode only multiplies volume.</p>
 
         {peakResult ? (
-          <div style={{ marginTop: 12 }}>
+          <div style={{ marginTop: 12, overflowX: "auto" }}>
             <div className="muted" style={{ fontSize: 13, marginBottom: 6 }}>Baseline vs peak</div>
             <table className="table">
               <thead>

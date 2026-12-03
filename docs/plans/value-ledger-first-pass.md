@@ -2,6 +2,32 @@
 
 ## Scope and status
 
+## Status update — 2026-12-03
+
+Whole-site evidence gate now received: see `search-evidence-2026-12-03.md`. Export covers November 4–December 1 and matches 173 source paths; December 3 releases are outside its observation window. The earlier ACR-only import limitation below is historical, not the current evidence available. New priority is read-only storage-replication intent/value review plus independent testing of existing flagships, not automatic new features or resubmission.
+
+The original findings below are retained as historical evidence, not current defects in every case. Current production baseline: a4adca5. Earlier technical closeout recommendations preceded another low-value rejection; they are superseded by the bounded value-review gates below. No current approval probability is established.
+
+| Item | Published evidence | Current disposition / remaining question |
+| --- | --- | --- |
+| ACR | a7a1511: official dated base snapshot and feature comparator | Keep; complete deployment pricing not claimed; independent user validation outstanding |
+| Logging | 39f0052: linked sum; 7ec2326: aligned breakdown | Keep; steady-state/shared-volume assumptions remain; user validation outstanding |
+| S3 requests | c2c7881: request-only rows; 0bc7b58: aligned table | Original storage-fee contradiction closed; verify operation/rate classification with real task users |
+| ECS/generic comparison | 7ec2326: shared-engine disclosure, unsupported host-model promise removed | Misleading feature claim closed; independent value of both URLs NOT established; consolidation decision remains open |
+| Provider-neutral storage | 154941b: linked storage/request/selected-flat-egress total | Independent-subtotal gap closed on this URL only; S3 parent still separate islands |
+| Blob/ECS guides | a4adca5: official-source billing boundary correction | Representative claim corrections complete, not certification of all regional prices or all guides |
+| Kubernetes/EKS | No new linked-cost implementation | Separate sizing/pricing still requires user handoff; assess independently, not automatic feature expansion |
+| Remaining guide inventory | Source enumeration only; selected source/role samples | Manual review incomplete; do not label all 196 guides reviewed or approved |
+
+### Next gate — assessment rather than automatic implementation
+
+1. Obtain a current **whole-site** Search Console export (28 days, no page/query/device/country filter), in a separate directory so ACR evidence is not overwritten. Preserve filters and actual dates. Compare data only where windows and aggregation match; do not infer a causal effect from a few clicks.
+2. Use that evidence to rank reviewed clusters and review additional representative unassessed entries. For proposed consolidation, record same user task, actual overlap, distinct functionality, internal/inbound references, and scenario compatibility. Do not redirect/noindex simply because both pages share code or lack clicks.
+3. Run independent supported-task checks for storage/logging/ACR with actual users. Developer automation already checks arithmetic and interactions; it does not prove users prefer or understand the tool. These are our validation steps, not Google-mandated approval requirements.
+4. Then issue a specific next-review decision with remaining risks. No automatic reapplication or claim that all site-level low-value risk is closed. User manually submits only after agreeing to that decision.
+
+Revenue remains unverified until actual ad approval/traffic/RPM exist. Separate cash costs from maintenance hours. Do not buy traffic or make a live multi-cloud price platform to justify the archive.
+
 Generated source inventory: 289 Astro pages (69 CalculatorLayout, 196 GuideLayout, 24 directory/info). This is complete source enumeration, NOT complete manual quality review, index count or full business validation. Machine records explicitly default to not manually assessed/hold. No automated low-value score.
 
 Reproduce from repository root:

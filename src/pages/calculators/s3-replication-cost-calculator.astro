@@ -10,6 +10,7 @@ const description =
   title={title}
   description={description}
   canonicalPath="/calculators/s3-replication-cost-calculator"
+  nextStepsPlacement="after-tool"
   intro="This calculator is the S3 replication bill-conversion page: use it after replicated GB/month, replication coverage, and the S3-specific per-GB assumption are believable enough to translate into a movement-fee estimate."
   examples={[
     "50 GB/day of changed data replicated cross-region (~1,520 GB/month) at your $/GB -> estimate replication fee.",
@@ -40,7 +41,7 @@ const description =
       a: "No. Replication usually means storing data twice. Add destination storage as a separate line item.",
     },
   ]}
-  lastUpdated="2026-07-22"
+  lastUpdated="2026-12-03"
   related={[
     { href: "/guides/s3-replication-cost", label: "Guide: S3 replication cost" },
     { href: "/guides/estimate-replication-gb-per-month-from-writes", label: "Estimate replication GB/month" },
@@ -50,6 +51,7 @@ const description =
   ]}
 >
   <StorageReplicationCostCalculator client:load />
+  <p class="hint">This entry uses the same movement-fee engine as the provider-neutral replication worksheet. S3 context does not add automatic CRR/SRR request rates, destination capacity or provider allowances. Initial copy/backfill can include a full selected dataset; ongoing replication usually follows writes.</p>
   <div class="prose" style="margin-top:18px">
     <h2 style="margin-top:0">S3 replication cost is a changed-data movement problem, not a total-storage problem</h2>
     <p class="muted" style="margin-top:8px">
@@ -84,6 +86,7 @@ const description =
     </ul>
 
     <h2>Baseline vs backfill replication scenarios</h2>
+    <div role="region" aria-label="S3 replication scenario assumptions" tabindex="0" style="overflow-x:auto">
     <table>
       <thead>
         <tr>
@@ -108,6 +111,7 @@ const description =
         </tr>
       </tbody>
     </table>
+    </div>
 
     <h2>How to review the first real replication month</h2>
     <ul>

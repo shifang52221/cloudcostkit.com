@@ -79,11 +79,11 @@ test("replication calculators are bill-conversion pages after changed GB is know
   );
   assert.match(
     storageReplicationCalculator,
-    /This calculator is the provider-neutral replication bill-conversion page/i,
+    /provider-neutral replication bill-conversion worksheet/i,
   );
   assert.match(
     storageReplicationCalculator,
-    /use it after changed GB, copy mode, and effective per-GB replication or transfer rate are credible enough to translate into spend/i,
+    /It prices one selected movement-fee line/i,
   );
   assert.match(
     storageReplicationCalculator,

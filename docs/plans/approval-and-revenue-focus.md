@@ -55,4 +55,4 @@ Start restrained ads away from calculation inputs/actions/results. Measure real 
 
 ## Limits and next action
 
-This phase does not promise approval or profit. It establishes a sequence that spends effort on publisher value before monetization optimization. Next action is a bounded linked-storage specification and implementation, then the two official-source guide checks. No new index settings, redirects, ads or page changes are made by this document.
+This phase does not promise approval or profit. Linked storage (154941b) and the two representative source checks (a4adca5) are now published; those implementation steps are no longer pending. Next action is the assessment gate in value-ledger-first-pass.md: current unfiltered whole-site evidence, further representative role review, and independent task checks. No automatic new tool, consolidation, index setting, ad activation or review submission follows. These documents do not certify all 196 guides or predict approval.

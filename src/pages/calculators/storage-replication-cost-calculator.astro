@@ -2,15 +2,16 @@
 import CalculatorLayout from "../../layouts/CalculatorLayout.astro";
 import { StorageReplicationCostCalculator as StorageReplicationCostCalculatorComponent } from "../../components/calculators/StorageReplicationCost";
 
-const title = "Storage Replication Cost Calculator (S3 CRR/SRR and Cross-Region Copy)";
+const title = "Storage Replication Movement-Fee Calculator";
 const description =
-  "Convert provider-neutral changed-data replication volume into spend, separating steady copy, backfill peaks, replica storage, and adjacent request costs.";
+  "Estimate one replication movement or feature fee from copied GB and an effective per-GB rate. Convert daily volume with optional helpers, excluding storage and request fees.";
 ---
 <CalculatorLayout
   title={title}
   description={description}
   canonicalPath="/calculators/storage-replication-cost-calculator"
-  intro="This calculator is the provider-neutral replication bill-conversion page: use it after changed GB, copy mode, and effective per-GB replication or transfer rate are credible enough to translate into spend. The first modeling decision is whether the replication bill is being created by steady changed data or by one-time backfill and migration traffic. It compares steady copy with backfill and DR peaks without replacing provider-specific pricing analysis."
+  intro="Estimate one movement or feature-fee line from known copied GB and your effective rate. Daily-write and event helpers convert inputs into monthly volume; the peak option scales volume only. This is not a provider quote, backfill-duration model, replica-storage calculator or complete replication budget."
+  nextStepsPlacement="after-tool"
   examples={[
     "2,500 GB/month replicated at $0.02/GB -> $50/month (transfer/feature fee estimate).",
     "50 GB/day of changed data replicated cross-region (~1,520 GB/month) at $0.01/GB -> about $15/month (replication fee only).",
@@ -56,7 +57,7 @@ const description =
       a: "Start from write volume (GB/day) or batch sizes, then multiply by days in the month. For event-driven workloads, use logs/metrics to estimate average write throughput.",
     },
   ]}
-  lastUpdated="2026-07-22"
+  lastUpdated="2026-12-03"
   related={[
     { href: "/guides/s3-replication-cost", label: "Guide: S3 replication cost" },
     { href: "/guides/estimate-replication-gb-per-month-from-writes", label: "Estimate replication GB/month" },
@@ -69,9 +70,9 @@ const description =
   <div class="prose" style="margin-top:18px">
     <h2 style="margin-top:0">What this replication calculator is best for</h2>
     <p class="muted" style="margin-top:8px">
-      This page is most useful when you need to separate steady changed-data replication from one-time copy bursts. It
-      is built for teams planning S3 CRR, SRR, cross-region copy, or DR replication and trying to avoid the classic
-      mistake of modeling the whole dataset instead of the data that actually moves each month.
+      Use this provider-neutral replication bill-conversion worksheet when copied volume and an effective rate are
+      known. It prices one selected movement-fee line. For ongoing copies, start with changed data; for an initial
+      copy or backfill, the selected full dataset may be the correct volume. It does not decide which provider fees apply.
     </p>
     <p class="muted" style="margin-top:8px">
       The built-in changed-data and event helpers are only quick conversion conveniences, not defendable
@@ -114,6 +115,7 @@ const description =
 
   <div class="prose" style="margin-top:18px">
     <h2 style="margin-top:0">Scenario planning and first-bill validation</h2>
+    <div role="region" aria-label="Replication planning assumptions" tabindex="0" style="overflow-x:auto">
     <table>
       <thead>
         <tr>
@@ -138,6 +140,7 @@ const description =
         </tr>
       </tbody>
     </table>
+    </div>
     <ul>
       <li>Reconcile steady-state changed GB against observed writes, not total dataset growth.</li>
       <li>Keep one-time backfill costs out of the recurring monthly baseline after the migration is finished.</li>
@@ -160,7 +163,7 @@ const description =
       <li>One-time backfill is not merged into steady monthly change volume.</li>
       <li>Request amplification from replication is captured for high-write workloads.</li>
       <li>Directionality (source to destination) matches provider billing rules.</li>
-      <li>Using total dataset size instead of changed data volume is treated as a modeling error, not a peak assumption.</li>
+      <li>Use changed volume for ongoing copies; use the selected dataset where appropriate for an initial copy/backfill, without presenting it as recurring monthly traffic.</li>
       <li>Replica-region storage growth after policy changes is checked separately from copy traffic.</li>
       <li>DR drill traffic is kept in a test scenario instead of becoming the default monthly baseline.</li>
       <li>Write amplification from retries, retries after failures, or small-object churn is reviewed before sign-off.</li>

@@ -34,7 +34,7 @@ test("log cost calculator opens with a clearer three-part logging bill decision"
 test("storage replication calculator opens with a clearer changed-data decision", () => {
   assert.match(
     storageReplicationCalc,
-    /The first modeling decision is whether the replication bill is being created by steady changed data or by one-time backfill and migration traffic/i,
+    /for an initial copy or backfill, the selected full dataset may be the correct volume/i,
   );
 });
 
