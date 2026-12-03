@@ -79,6 +79,19 @@ test("storage worked example reconciles requests, egress and changed downloads",
   near(result.totalMonthlyUsd + 1000 * 0.09, 209.5);
 });
 
+test("linked storage preserves request subtotal and zero cost behavior", () => {
+  const zero = estimateObjectStorageCost({ averageStoredGb: 0, storagePricePerGbMonthUsd: .023,
+    getRequestsPerMonth: 0, putRequestsPerMonth: 0, getPricePer1kUsd: .0004, putPricePer1kUsd: .005 });
+  near(zero.totalMonthlyUsd, 0);
+  const source = readFileSync(new URL("../src/components/calculators/LinkedStorageBudget.tsx", import.meta.url), "utf8");
+  assert.match(source, /data-storage-breakdown/);
+  assert.match(source, /<td className="num">/);
+  assert.match(source, /LinkedStorage.includeEgress", false/);
+  const page = readFileSync(new URL("../src/pages/calculators/storage-pricing-calculator.astro", import.meta.url), "utf8");
+  assert.match(page, /<LinkedStorageBudget client:load/);
+  assert.doesNotMatch(page, /<ObjectStorageCostCalculator|<DataEgressCostCalculator/);
+});
+
 test("negative storage inputs do not produce negative bills", () => {
   const result = estimateObjectStorageCost({ averageStoredGb: -1, storagePricePerGbMonthUsd: -1,
     getRequestsPerMonth: -1, putRequestsPerMonth: -1, getPricePer1kUsd: -1, putPricePer1kUsd: -1 });

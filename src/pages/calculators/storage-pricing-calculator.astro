@@ -1,7 +1,6 @@
 ---
 import CalculatorLayout from "../../layouts/CalculatorLayout.astro";
-import { ObjectStorageCostCalculator } from "../../components/calculators/ObjectStorageCost";
-import { DataEgressCostCalculator } from "../../components/calculators/DataEgressCost";
+import { LinkedStorageBudget } from "../../components/calculators/LinkedStorageBudget";
 
 const title = "Storage Pricing Calculator";
 const description =
@@ -58,7 +57,7 @@ const description =
       a: "No. If you use infrequent access or archive tiers, retrieval and transition fees can matter; model those separately.",
     },
   ]}
-  lastUpdated="2026-02-07"
+  lastUpdated="2026-12-03"
   related={[
     { href: "/calculators/object-storage-cost-calculator", label: "Object storage cost" },
     { href: "/calculators/data-egress-cost-calculator", label: "Data egress cost" },
@@ -93,7 +92,7 @@ const description =
       use: GB-month and request fees.
     </p>
   </div>
-  <ObjectStorageCostCalculator client:load />
+  <LinkedStorageBudget client:load />
 
   <section class="prose" aria-labelledby="storage-budget-example">
     <h2 id="storage-budget-example">Worked budget: what changes when downloads double?</h2>
@@ -113,21 +112,8 @@ const description =
     </table>
     </div>
     <p>The increase is $45.00/month when only egress volume doubles. Storage, request counts, and the flat rate stay unchanged. Free allowances, tier changes, retrieval, replication, taxes, and discounts are excluded. If downloads also increase billable GETs, change those inputs too.</p>
-    <p>The two calculators show separate subtotals, not an automatically combined budget. Add their baseline results once; do not add a peak result to a baseline for the same line item.</p>
+    <p>The linked tool automatically adds enabled cost lines. Enable flat-rate egress to reproduce the combined example; if it is unchecked, the result is $119.50 and egress is explicitly excluded.</p>
   </section>
-
-  <div class="prose" style="margin-top:18px">
-    <h2>2) Optional: egress</h2>
-    <p class="muted" style="margin-top:8px">
-      If your workload downloads data out of the cloud or across regions, add an egress line item here.
-    </p>
-  </div>
-  <DataEgressCostCalculator
-    transferLabel="Egress from storage (GB / month)"
-    priceLabel="Egress price ($ / GB)"
-    defaultGbPerMonth={500}
-    defaultPricePerGbUsd={0.09}
-  client:load />
 
   <div class="prose" style="margin-top:18px">
     <h2>3) When copy storage pricing matters</h2>

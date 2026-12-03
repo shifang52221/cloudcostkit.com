@@ -1,0 +1,7 @@
+# Linked storage budget
+
+Replaced two independent islands on storage-pricing-calculator with one workload and an actual sum. Shared ObjectStorageCost/DataEgressCost components and S3 routes are unchanged. Inputs retain legacy flat storage/GET/PUT/egress keys; a new explicit includeEgress flag defaults false. Old peak, growth helper and tiered scenarios are not automatically reproduced. Visible compatibility notice requires verification/resaving; old egress inputs alone do not enable the charge.
+
+Scope: one effective storage rate, GET/PUT per-1k rates, optional flat billed egress. Decimal GB/TB; use matching rate units. No automatic provider rates, allowances, archive, replication, other request families or taxes. Excluded egress is not assumed free. Default $119.50; enabled example egress $164.50; only downloads doubled $209.50, with requests unchanged. Invalid/blank enabled input suppresses totals. Output uses paired table rows with right-aligned fees and a contained scrolling region.
+
+Validation: 359 tests passed; type check 534 files, zero errors/warnings and six hints; production build passed. Chrome at 1366/390/320px verified defaults, enable egress, doubled downloads, refresh restoration, blank suppression, reset, same-row alignment and equal fee-column right edges, no document overflow/captured runtime exceptions. No claim of independent user validation, complete provider billing or AdSense eligibility. Deployment/live verification separate.
