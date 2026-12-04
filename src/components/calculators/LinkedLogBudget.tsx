@@ -1,4 +1,5 @@
 import React from "react";
+import { BudgetReady } from "./BudgetReady";
 import { useBooleanParamState, useNumberParamState } from "./useNumberParamState";
 import { estimateLogCost } from "../../lib/calc/logs";
 import { estimateLogScanCost } from "../../lib/calc/logScan";
@@ -30,7 +31,7 @@ export function LinkedLogBudget() {
     ingestPricePerGbUsd: ingestRate, storagePricePerGbMonthUsd: storageRate, daysPerMonth: days });
   const scan = estimateLogScanCost({ gbScannedPerDay: scanVolume, pricePerGbUsd: scanRate, daysPerMonth: days });
   const total = log.totalMonthlyUsd + (includeScan ? scan.monthlyCostUsd : 0);
-  return <div className="calc-grid" data-linked-log-budget>
+  return <BudgetReady><div className="calc-grid" data-linked-log-budget>
     <section className="panel" aria-labelledby="log-inputs-title">
       <h2 id="log-inputs-title">One workload, three cost lines</h2>
       <p className="muted">Illustrative rates, not provider quotes. Enter the billed daily volume once: ingestion and retained storage update together. Keep usage and rates in matching units; convert GiB billing first.</p>
@@ -68,5 +69,5 @@ export function LinkedLogBudget() {
       <p className="muted">Storage assumes a full retention window already exists at constant daily volume. This is not a first-month ramp-up or a short incident-spike model. One billed GB/day basis is used for ingestion and storage; use the dedicated tools if compression or separate stored-size billing changes that basis.</p>
       <p className="hint">Excluded: allowances, tier pricing, indexing, retrieval, archive, egress, commitments, taxes and other services. Rates are user-provided. Toolbar save/share/reset applies to this linked workload; shared URLs can expose inputs, so do not enter confidential billing data.</p>
     </section>
-  </div>;
+  </div></BudgetReady>;
 }

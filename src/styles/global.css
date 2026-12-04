@@ -290,6 +290,12 @@ main.container{flex:1; width:100%; min-width:0}
 }
 
 /* Calculator UI */
+.budget-ready__fields{border:0; padding:0; margin:0; min-width:0}
+.budget-ready__legend{position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%)}
+.budget-ready[data-budget-ready="false"] [data-storage-total],
+.budget-ready[data-budget-ready="false"] [data-storage-breakdown],
+.budget-ready[data-budget-ready="false"] [data-log-total],
+.budget-ready[data-budget-ready="false"] [data-log-breakdown]{visibility:hidden}
 .calc-grid{
   display:grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);

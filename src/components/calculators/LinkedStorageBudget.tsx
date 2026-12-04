@@ -1,4 +1,5 @@
 import React from "react";
+import { BudgetReady } from "./BudgetReady";
 import { useBooleanParamState, useNumberParamState } from "./useNumberParamState";
 import { estimateObjectStorageCost } from "../../lib/calc/storage";
 import { formatCurrency2, formatNumber } from "../../lib/format";
@@ -36,7 +37,7 @@ export function LinkedStorageBudget() {
     ["PUT requests", `${formatNumber(puts)} / 1,000 × $${putRate}`, formatCurrency2(result.putCostUsd)],
     ["Egress", includeEgress ? `${formatNumber(egress, 2)} GB × $${egressRate}/GB` : "Not included in this estimate", includeEgress ? formatCurrency2(egressCost) : "Excluded"],
   ];
-  return <div className="calc-grid" data-linked-storage>
+  return <BudgetReady><div className="calc-grid" data-linked-storage>
     <section className="panel" aria-labelledby="storage-input-title">
       <h2 id="storage-input-title">One storage workload</h2>
       <p className="muted">Rates are illustrative, not current provider quotes. Use average stored GB, monthly request counts, and matching rates. Decimal units: 1 TB = 1,000 GB; 1 GiB = 1.073741824 GB. Convert both usage and its rate consistently.</p>
@@ -67,5 +68,5 @@ export function LinkedStorageBudget() {
       <p className="muted">One storage class and region with your effective rates. Excludes retrieval, lifecycle transitions, replication, other request classes, minimum charges, taxes and discounts. No provider allowances or live rates are automatically applied.</p>
       <p className="hint">Flat-rate legacy inputs are retained. Old peak, growth helper and tiered-egress scenarios are not automatically reproduced; verify and resave them. Enable egress explicitly even when an old URL contains its volume. Toolbar save/share/reset works with this workload; do not share confidential inputs.</p>
     </section>
-  </div>;
+  </div></BudgetReady>;
 }

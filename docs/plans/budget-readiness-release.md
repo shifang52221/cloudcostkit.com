@@ -1,0 +1,7 @@
+# Budget loading/readiness gate
+
+Storage/log linked tools previously rendered apparently usable SSR controls before React handlers/restored state existed. Added a bounded wrapper: initial disabled fieldset, visible loading/restoration status, aria-busy and hidden numeric total/breakdown until post-mount animation frame. Server/first render match. Existing page explanation, examples and specialist links remain readable. If scripts are blocked, visible message remains; no claim of functional no-JS calculation or a full error detector. Toolbar is outside this wrapper; no claim it is disabled by this change.
+
+No price/formula/URL/index/ad changes; only linked storage/log tools covered. Existing shared state hooks still restore URL/storage first and gate their writes. Readiness does not report price freshness or successful provider verification. Child controls are not active before the wrapper releases them. Independent user evidence remains absent.
+
+368 tests pass; type check 541 files zero errors/warnings, six hints; build passed. Fresh Chrome local checks disabled scripts and normal restored scenarios at desktop/320px for both pages: disabled controls/hidden budget initially; correct restored first input, enabled controls and no document overflow after initialization; no captured runtime exceptions. A stale development instance failed and was not treated as passed. Production checks separate. This targeted fix does not justify continuing automatic feature expansion or guarantee AdSense approval.
