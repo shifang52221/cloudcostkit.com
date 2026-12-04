@@ -74,10 +74,6 @@ const description =
         <div class="tool-title">Fargate vs EC2 (cost compare)</div>
         <div class="tool-desc">Compare vCPU/GB-hours vs instance-hours with shared assumptions.</div>
       </a>
-      <a class="card2 tool col-6" href="/calculators/aws-ecs-ec2-vs-fargate-cost-calculator/">
-        <div class="tool-title">ECS on EC2 vs Fargate (cost compare)</div>
-        <div class="tool-desc">Compute-only comparison for ECS launch types (EC2 vs Fargate).</div>
-      </a>
       <a class="card2 tool col-6" href="/calculators/aws-ecs-task-sizing-calculator/">
         <div class="tool-title">ECS task sizing</div>
         <div class="tool-desc">Estimate required task count from vCPU/memory demand and utilization.</div>
@@ -170,6 +166,13 @@ const description =
   </section>
 
   <section class="card section prose" style="margin-top:18px">
+    <h2 style="margin-top:0">ECS context for the shared comparison</h2>
+    <p class="muted">Use <a href="/calculators/aws-fargate-vs-ec2-cost-calculator/">Fargate vs EC2</a> as the main compute comparison.
+      The <a href="/calculators/aws-ecs-ec2-vs-fargate-cost-calculator/">ECS contextual entry</a> uses the same engine with ECS planning notes;
+      it is retained for existing scenarios, not a second placement or host-sizing tool.</p>
+  </section>
+
+  <section class="card section prose">
     <h2 style="margin-top:0">How to get your inputs</h2>
     <ul class="muted" style="margin:10px 0 0; padding-left:18px">
       <li><strong>Requests</strong>: API Gateway/ALB metrics or application dashboards (RPS and total requests).</li>
