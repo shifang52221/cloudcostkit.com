@@ -38,7 +38,7 @@ const egressGuides = GUIDES.filter((g) => (g.topics || []).includes("egress") &&
   title={title}
   description={description}
   canonicalPath="/guides/egress-costs"
-  lastUpdated="2026-06-19"
+  lastUpdated="2026-12-04"
   faqs={faqs}
   openingAssist={{
     message:
@@ -149,25 +149,24 @@ const egressGuides = GUIDES.filter((g) => (g.topics || []).includes("egress") &&
     </li>
   </ul>
 
-  <h2>Guide first or calculator first?</h2>
-  <ul>
-    <li>
-      <strong>Use the calculator first</strong> when you already know the boundary or path and can model a known rate
-      with confidence.
-    </li>
-    <li><strong>Use this guide first</strong> when the bill is still unclear and you need diagnosis before modeling.</li>
-    <li>
-      <strong>Use the <a href="/guides/network-transfer-costs/">boundary guide</a> first</strong> when "AWS egress"
-      still means several possible transfer paths.
-    </li>
-    <li><strong>Use provider guides next</strong> when the path is known but the provider-specific billing rule is still unclear.</li>
-  </ul>
-  <div class="btn-row">
-    <a class="btn" href="/calculators/data-egress-cost-calculator/">AWS egress cost calculator</a>
-    <a class="btn" href="/guides/aws-network-costs/">AWS network costs</a>
-    <a class="btn" href="/guides/azure-bandwidth-egress-costs/">Azure egress</a>
-    <a class="btn" href="/guides/gcp-vpc-egress-costs/">GCP egress</a>
+  <h2>Worked reconciliation: a known subtotal is not a complete network bill</h2>
+  <p>Fictional usage and effective rates, not AWS list prices or exemption rules. Assume you have already reconciled
+    quantities to the provider's billed units and applicable allowances. Classify each charged line before summing:</p>
+  <div role="region" aria-label="Example billed transfer reconciliation" tabindex="0" style="overflow-x:auto">
+    <table class="table"><thead><tr><th>Path / evidence to retain</th><th>Billed usage × assumed rate</th><th>Amount / status</th></tr></thead><tbody>
+      <tr><th scope="row">Internet delivery: service, region and outbound usage type</th><td>1,000 GB × $0.08/GB</td><td class="num">$80.00</td></tr>
+      <tr><th scope="row">Cross-region copy: source, destination, charged direction</th><td>200 GB × $0.02/GB</td><td class="num">$4.00</td></tr>
+      <tr><th scope="row">Cross-AZ service traffic: charged side(s) and usage type</th><td>300 billed GB × $0.01/GB</td><td class="num">$3.00</td></tr>
+      <tr><th scope="row">Origin to CDN: confirm exact origin/CDN product and path</th><td>100 GB, rate not verified</td><td class="num">Unknown — excluded</td></tr>
+      <tr><th scope="row">Known modeled transfer subtotal</th><td>$80 + $4 + $3</td><td class="num">$87.00</td></tr>
+    </tbody></table>
   </div>
+  <p>The $87 is incomplete until the unknown path is resolved; do not assume it is free. If the confirmed rate
+    for that same 100 GB is $0.03/GB, the modeled transfer sum becomes $90. If a verified rule makes it exempt,
+    keep the evidence and use zero for that line. Neither outcome is asserted for all AWS origins or CDNs.</p>
+  <p>For billed-on-both-sides traffic, use the actual charged quantities/rates without blindly doubling already
+    aggregated billing rows. NAT processing, endpoints, load balancers, requests, hourly resources and taxes are
+    separate from this transfer subtotal. Record unknown charges instead of concealing them in a blended $/GB.</p>
 
   <h2>3) Estimate GB per month (quick methods)</h2>
   <ul>
@@ -260,13 +259,6 @@ const egressGuides = GUIDES.filter((g) => (g.topics || []).includes("egress") &&
     assumptions before you accept any single AWS egress rate as the answer. The final check is whether AWS billing
     usage types, service line items, and peak-window behavior all support the same story.
   </p>
-
-  <h2>Guide vs calculator: keep the workflow clean</h2>
-  <ul>
-    <li><strong>This guide owns</strong>: diagnosis, mistake prevention, workflow routing, and boundary clarification.</li>
-    <li><strong>The calculator owns</strong>: inputs, scenarios, result interpretation, and next-step actions after calculation.</li>
-    <li>If boundary or bill mapping is unclear, stay in guide mode. If the boundary is known, move to calculator mode.</li>
-  </ul>
 
   <h2>Optimization order by boundary</h2>
   <ul>

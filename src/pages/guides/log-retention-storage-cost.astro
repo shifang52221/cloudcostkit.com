@@ -23,7 +23,8 @@ const faqs = [
   title={title}
   description={description}
   canonicalPath="/guides/log-retention-storage-cost"
-  lastUpdated="2026-01-27"
+  lastUpdated="2026-12-04"
+  openingAssist={false}
   faqs={faqs}
 >
   <p>
@@ -42,6 +43,17 @@ const faqs = [
   <p>
     Storage cost is then stored GB x $/GB-month (using your provider billing model).
   </p>
+  <p><strong>Stored GB is a quantity; GB-month includes time.</strong> A 300 GB dataset held at that size for a full
+    billing month represents about 300 GB-month. A new dataset that grows from zero to 300 GB during the month does
+    not automatically represent 300 GB-month. Use the provider's time basis and billed size definition; ingestion
+    bytes and stored compressed bytes may differ.</p>
+  <h3>First-month counterexample, with explicit assumptions</h3>
+  <p>Suppose an empty system receives exactly 10 decimal GB/day continuously for a 30-day month, retains all 30 days,
+    has no compression or deletion, and storage is time-averaged. It ends with 300 GB but averages 150 GB over the
+    month. At an illustrative $0.02/GB-month, first-month storage is approximately $3, while a later steady-state
+    month at 300 GB is $6. Daily snapshots, provider rounding, bundled retention or a different GB-month convention
+    can change the result; this is not a provider invoice prediction. A two-day incident spike likewise does not
+    instantly create a full retention window of peak volume.</p>
 
   <h2>Retention tiers (hot vs cold)</h2>
   <p>
@@ -52,6 +64,8 @@ const faqs = [
     <li><strong>Hot</strong>: 7-14 days at full fidelity (fast queries)</li>
     <li><strong>Cold</strong>: 30-180 days archived or stored cheaply (slower retrieval)</li>
   </ul>
+  <p class="muted">These ranges are examples, not legal, compliance or security retention requirements. Establish
+    applicable obligations, investigation needs, deletion rules and retrieval time before reducing retention.</p>
 
   <h2>Worked example (sanity-check your model)</h2>
   <p>
